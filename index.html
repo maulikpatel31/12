@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Maulik Patel — Portfolio</title>
+  <meta name="description" content="Portfolio of Maulik Patel — BAMS 1st year student" />
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root{
+      --bg:#071129; --card:#0f1724; --muted:#9bb0c8; --accent:#7bd389; --accent-2:#6ea8fe;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:16px; --mono: 'Inter', system-ui, -apple-system;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:var(--mono);background:radial-gradient(1200px 600px at 10% 10%, rgba(110,168,254,0.06), transparent), radial-gradient(900px 400px at 90% 80%, rgba(123,211,137,0.03), transparent),var(--bg);color:#e6f0fb;-webkit-font-smoothing:antialiased}
+
+    .wrap{max-width:1100px;margin:40px auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .dot{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#052330}
+    nav{display:flex;gap:14px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;transition:all .25s}
+    nav a:hover{color:#fff;background:var(--glass)}
+
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center;margin-top:28px}
+    .bio{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:28px;border-radius:var(--radius);backdrop-filter: blur(6px);box-shadow: 0 8px 30px rgba(2,6,23,0.6);position:relative;overflow:hidden}
+    .name{font-size:34px;font-weight:800;margin:0 0 6px}
+    .role{color:var(--muted);margin:0 0 18px}
+    .typing{color:var(--accent);font-weight:700}
+    .intro{color:var(--muted);line-height:1.5}
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .btn{padding:10px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#041321}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .blobs{position:absolute;right:-120px;top:-60px;opacity:.16;filter:blur(28px);transform:rotate(10deg)}
+    .blobs svg{width:420px;height:420px}
+
+    .profile{background:linear-gradient(180deg,var(--glass),transparent);border-radius:16px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .avatar{width:140px;height:140px;border-radius:18px;background:linear-gradient(135deg,var(--accent-2),var(--accent));display:flex;align-items:center;justify-content:center;font-size:48px;color:#061525;font-weight:800}
+    .stats{display:flex;gap:12px;width:100%;justify-content:space-around;color:var(--muted)}
+
+    .skills{margin-top:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .skill{background:var(--glass-2);padding:10px;border-radius:12px}
+    .progress{height:8px;border-radius:999px;background:rgba(255,255,255,0.04);overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%;transition:width 1s ease}
+
+    .portfolio{margin-top:36px}
+    .filters{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+    .chip{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);cursor:pointer;border:1px solid rgba(255,255,255,0.02)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:14px;cursor:pointer;transform:translateY(0);transition:transform .25s, box-shadow .25s;position:relative}
+    .card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(2,6,23,0.6)}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .tag{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02)}
+
+    .timeline{margin-top:36px;padding:18px;background:linear-gradient(90deg, rgba(255,255,255,0.01), transparent);border-radius:14px}
+    .tl-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+    .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:8px}
+
+    .contact{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    form{display:flex;flex-direction:column;gap:12px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:12px;border-radius:10px;color:#eaf6ff}
+
+    footer{margin-top:28px;color:var(--muted);text-align:center;padding:24px}
+
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .contact{grid-template-columns:1fr}
+    }
+    @media (max-width:560px){
+      .grid{grid-template-columns:1fr}
+      .wrap{margin:14px}
+    }
+
+    .cursor{position:fixed;width:12px;height:12px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);mix-blend-mode:screen;z-index:9999}
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="dot">MP</div>
+        <div>
+          <div style="font-weight:800">Maulik Patel</div>
+          <div style="font-size:12px;color:var(--muted)">BAMS — 1st year student</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#portfolio">Academics</a>
+        <a href="#timeline">Journey</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="bio" id="about">
+          <h1 class="name">Hi, I'm <span style="color:var(--accent)">Maulik Patel</span></h1>
+          <div class="role">BAMS 1st year • Aspiring Ayurveda & Healthcare Student</div>
+          <div class="intro">I’m passionate about Ayurveda and holistic medicine. Currently exploring anatomy, physiology, and traditional healing methods. I aim to blend modern knowledge with ancient wisdom to contribute to healthcare. <span class="typing" id="typing">Ayurveda Student — Future Practitioner — Lifelong Learner</span></div>
+
+          <div class="cta">
+            <button class="btn btn-primary" id="downloadCV"><i class="fa fa-download"></i> Download CV</button>
+            <button class="btn btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Me</button>
+          </div>
+
+          <div class="blobs" aria-hidden="true">
+            <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(300,300)">
+                <path d="M120 -160C164 -118 188 -54 191 10C194 74 177 138 132 171C87 204 13 205 -39 176C-91 147 -125 88 -156 28C-187 -32 -214 -92 -186 -130C-158 -168 -77 -184 -8 -176C61 -168 120 -204 120 -160Z" fill="url(#g1)"></path>
+                <defs>
+                  <linearGradient id="g1" x1="0" x2="1">
+                    <stop offset="0" stop-color="#6ea8fe" />
+                    <stop offset="1" stop-color="#7bd389" />
+                  </linearGradient>
+                </defs>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <aside class="profile">
+          <div class="avatar">🌿</div>
+          <div style="text-align:center"><strong>Maulik Patel</strong><div style="font-size:13px;color:var(--muted)">BAMS 1st year</div></div>
+          <div class="stats">
+            <div><div style="font-weight:800">10+</div><div style="font-size:12px;color:var(--muted)">Subjects</div></div>
+            <div><div style="font-weight:800">100%</div><div style="font-size:12px;color:var(--muted)">Dedication</div></div>
+            <div><div style="font-weight:800">∞</div><div style="font-size:12px;color:var(--muted)">Learning</div></div>
+          </div>
+
+          <div class="skills">
+            <div class="skill">
+              <div style="display:flex;justify-content:space-between"><strong>Anatomy</strong><span>80%</span></div>
+              <div class="progress" data-val="80"><i></i></div>
+            </div>
+            <div class="skill">
+              <div style="display:flex;justify-content:space-between"><strong>Physiology</strong><span>75%</span></div>
+              <div class="progress" data-val="75"><i></i></div>
+            </div>
+            <div class="skill">
+              <div style="display:flex;justify-content:space-between"><strong>Ayurveda Concepts</strong><span>65%</span></div>
+              <div class="progress" data-val="65"><i></i></div>
+            </div>
+            <div class="skill">
+              <div style="display:flex;justify-content:space-between"><strong>Research Interest</strong><span>70%</span></div>
+              <div class="progress" data-val="70"><i></i></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="portfolio" id="portfolio">
+        <h2 style="margin:0 0 12px">Academics</h2>
+        <div class="filters" id="filters">
+          <div class="chip" data-filter="all">All</div>
+          <div class="chip" data-filter="anatomy">Anatomy</div>
+          <div class="chip" data-filter="physiology">Physiology</div>
+          <div class="chip" data-filter="ayurveda">Ayurveda</div>
+        </div>
+
+        <div class="grid" id="grid">
+          <div class="card" data-tags="anatomy" tabindex="0">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop" alt="notes">
+            <h3 style="margin:10px 0 6px">Anatomy Notes</h3>
+            <div class="tags"><span class="tag">Anatomy</span></div>
+          </div>
+
+          <div class="card" data-tags="physiology" tabindex="0">
+            <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?q=80&w=800&auto=format&fit=crop" alt="study">
+            <h3 style="margin:10px 0 6px">Physiology Diagrams</h3>
+            <div class="tags"><span class="tag">Physiology</span></div>
+          </div>
+
+          <div class="card" data-tags="ayurveda" tabindex="0">
+            <img src="https://images.unsplash.com/photo-1615486366236-5d1a9f046590?q=80&w=800&auto=format&fit=crop" alt="ayurveda herbs">
+            <h3 style="margin:10px 0 6px">Basics of Ayurveda</h3>
+            <div class="tags"><span class="tag">Ayurveda</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="timeline" id="timeline">
+        <h2 style="margin:0 0 12px">Journey</h2>
+        <div class="tl-item">
+          <div class="dot"></div>
+          <div>
+            <strong>2024 — Started BAMS</strong>
+            <div style="color:var(--muted);font-size:13px">Joined BAMS 1st year, beginning studies in anatomy, physiology, and Ayurveda.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="dot"></div>
+          <div>
+            <strong>Now — Exploring</strong>
+            <div style="color:var(--muted);font-size:13px">Learning about traditional medicine, healthcare, and preparing for future practice.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 style="margin:18px 0 12px">Contact</h2>
+        <div class="contact">
+          <form id="contactForm" onsubmit="return handleContact(event)">
+            <input type="text" id="name" placeholder="Your name" required />
+            <input type="email" id="email" placeholder="Your email" required />
+            <textarea id="message" rows="5" placeholder="Message..." required></textarea>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+          </form>
+
+          <div style="padding:18px;background:var(--glass);border-radius:12px">
+            <h3 style="margin-top:0">Contact Info</h3>
+            <p style="color:var(--muted);font-size:14px">Email: <strong>maulikpat35@gmail.com.com</strong></p>
+            <p style="color:var(--muted);font-size:14px">Location: India</p>
+            <p style="color:var(--muted);font-size:14px">Open to collaborations & learning opportunities</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      Built with ❤️ by Maulik Patel — BAMS student portfolio.
+    </footer>
+  </div>
+
+  <!-- EmailJS Script -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function() {
+    emailjs.init("KUal0zL13CWmjhLzk"); // Public Key
+  })();
+
+  function handleContact(e) {
+    e.preventDefault();
+
+    const templateParams = {
+      from_name: document.getElementById("name").value,
+      from_email: document.getElementById("email").value,
+      message: document.getElementById("message").value,
+    };
+
+    emailjs.send("service_o0btsk4", "template_460orms", templateParams)
+      .then(function(response) {
+        alert("✅ Message sent successfully!");
+        document.getElementById("contactForm").reset();
+      }, function(error) {
+        alert("❌ Failed to send message. Please try again.");
+        console.error("EmailJS Error:", error);
+      });
+
+    return false;
+  }
+</script>
+
+
+ <script>
+  const words = ['Ayurveda Student', 'Future Practitioner', 'Learner', 'Healthcare Enthusiast'];
+  let i = 0, j = 0;
+  let current = '';
+  let isDeleting = false;
+  const el = document.getElementById('typing');
+
+  function type() {
+    if (!el) return;
+
+    const word = words[i];
+
+    if (isDeleting) {
+      current = word.substring(0, j--);
+    } else {
+      current = word.substring(0, j++);
+    }
+
+    el.textContent = current;
+
+    let speed = isDeleting ? 60 : 120;
+
+    if (!isDeleting && j === word.length) {
+      isDeleting = true;
+      speed = 1000; // pause before deleting
+    } else if (isDeleting && j === 0) {
+      isDeleting = false;
+      i = (i + 1) % words.length;
+      speed = 300; // pause before typing next word
+    }
+
+    setTimeout(type, speed);
+  }
+
+  type();
+</script>   
+
+<script>
+  document.getElementById("downloadCV").addEventListener("click", function () {
+    // Path to your CV
+    const cvUrl = "cv.pdf"; // replace with actual path (e.g., /files/Maulik-CV.pdf)
+    
+    // Create a hidden link
+    const link = document.createElement("a");
+    link.href = cvUrl;
+    link.download = "Maulik-Patel-CV.pdf";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  });
+</script>
